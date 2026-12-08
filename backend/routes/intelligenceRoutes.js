@@ -1,0 +1,13 @@
+const express = require('express');
+const { protect } = require('../middleware/authMiddleware');
+const c = require('../controllers/intelligenceController');
+const router = express.Router();
+router.use(protect);
+router.get('/price-history', c.priceHistory);
+router.post('/price-history', c.addPriceRecord);
+router.get('/trials', c.trials);
+router.get('/cancellations', c.cancellations);
+router.post('/cancellations', c.saveCancellation);
+router.get('/notifications', c.notifications);
+router.patch('/notifications/:id/read', c.markNotification);
+module.exports = router;

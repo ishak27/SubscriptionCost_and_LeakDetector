@@ -2,6 +2,9 @@ const bcrypt = require('bcrypt');
 const User = require('../models/User');
 const Subscription = require('../models/Subscription');
 const Budget = require('../models/Budget');
+const PriceHistory = require('../models/PriceHistory');
+const CancellationRequest = require('../models/CancellationRequest');
+const Notification = require('../models/Notification');
 function monthly(cost, cycle) { if (cycle === 'weekly') return cost * 52 / 12; if (cycle === 'yearly') return cost / 12; return cost; }
 function annual(cost, cycle) { if (cycle === 'weekly') return cost * 52; if (cycle === 'yearly') return cost; return cost * 12; }
 
@@ -55,7 +58,7 @@ exports.deleteUser = async (req, res, next) => {
   try {
     const user = await User.findOne({ _id: req.params.id, role: 'user' });
     if (!user) return res.status(404).json({ message: 'User not found.' });
-    await Promise.all([Subscription.deleteMany({ user: user._id }), Budget.deleteOne({ user: user._id }), user.deleteOne()]);
+    await Promise.all([Subscription.deleteMany({ user: user._id }), Budget.deleteOne({ user: user._id }), PriceHistory.deleteMany({ user: user._id }), CancellationRequest.deleteMany({ user: user._id }), Notification.deleteMany({ user: user._id }), user.deleteOne()]);
     res.json({ message: 'User and their project data deleted.' });
   } catch (error) { next(error); }
 };

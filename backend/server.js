@@ -21,12 +21,14 @@ app.use("/api/admin", require("./routes/adminRoutes"));
 app.use("/api/budgets", require("./routes/budgetRoutes"));
 app.use("/api/subscriptions", require("./routes/subscriptionRoutes"));
 app.use("/api/dashboard", require("./routes/dashboardRoutes"));
+app.use("/api/intelligence", require("./routes/intelligenceRoutes"));
 
 const PORT = process.env.PORT || 5000;
 
 async function startServer() {
   try {
     await connectDB();
+    require("./services/trialReminderService").startTrialReminderScheduler();
 
     app.listen(PORT, () => {
   console.log("\n🚀 Cove is running!");
