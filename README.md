@@ -1,151 +1,196 @@
-# 💳 Subscription Overlap & Cost Leak Detector
+# 💳 Cove — Subscription Overlap & Cost Leak Detector
 
-The **Subscription Overlap & Cost Leak Detector** is a web-based application designed to help users manage recurring subscriptions, track their spending, and identify unnecessary expenses caused by overlapping services.
+**Cove** is a full-stack web application designed to help users manage recurring subscriptions, monitor spending, identify overlapping services, and detect unnecessary expenses.
 
-It provides users with a simple dashboard to monitor subscriptions and understand how much they are spending monthly and yearly.
+With multiple streaming platforms, productivity tools, cloud services, and other subscription-based services, users can unknowingly spend money on services that offer similar functionality. Cove provides a centralized dashboard with intelligent insights to help users understand their subscription habits and make better spending decisions.
 
 ## ✨ Features
 
-* Add and manage recurring subscriptions
-* Store subscription details including:
+### 👤 User Management
+- User registration and login
+- Secure authentication using JWT
+- Password hashing using bcrypt
+- Protected user routes
+- Personalized subscription dashboard
 
-  * Subscription name
-  * Category
-  * Cost
-  * Billing cycle
-  * Payment method
-  * Renewal date
-* Calculate total **monthly and yearly subscription expenses**
-* Normalize subscription costs based on different billing cycles
-* Group subscriptions according to category
-* Detect possible overlapping subscriptions
-* Calculate potential **cost leaks**
-* Display subscription statistics and spending analysis
-* Store user and subscription data using **Local Storage**
-* User login and logout functionality
-* Admin login and dashboard
-* Admin dashboard for managing users and viewing platform-wide insights
+### 📋 Subscription Management
+- Add, view, update, and manage subscriptions
+- Store subscription details, including:
+  - Subscription name
+  - Category
+  - Cost
+  - Billing cycle
+  - Payment method
+  - Renewal date
+  - Subscription status
+- Support for weekly, monthly, and yearly billing cycles
+- Upcoming renewal tracking
+
+### 📊 Dashboard & Spending Analytics
+- Monitor total monthly and yearly subscription expenses
+- View active subscription statistics
+- Category-wise spending breakdown
+- Visual spending insights and charts
+- Track subscription expenses and budgets
+
+### 🔍 Subscription Intelligence
+- **Subscription Overlap Detector:** Identify potentially overlapping subscriptions within similar categories.
+- **Cost Leak Detection:** Estimate unnecessary spending caused by overlapping services.
+- **Price Hike Detector:** Track subscription price changes and identify increases.
+- **Unexpected Charge Detection:** Help identify potentially unexpected subscription charges.
+- **Free Trial Expiry Protection:** Track trial expiry dates and provide reminders before trials end.
+- **Cancellation Assistant:** Help users organize and track subscription cancellation requests.
+
+### 🔔 Notifications & Reminders
+- Upcoming subscription renewal reminders
+- Free trial expiry notifications
+- Price change notifications
+- Notification management and read status
+
+### 🛡️ Admin Module
+- Dedicated admin login
+- View registered users
+- Monitor platform-wide subscription activity
+- Access platform statistics and insights
+
+**Note:** Cove focuses on subscription tracking, analysis, and expense detection. It does not process payments or automatically charge users.
 
 ## ⚙️ How It Works
 
-Users enter their subscription details such as the subscription name, category, cost, billing cycle, payment method, and renewal date.
+1. Users register or log in to their accounts.
+2. They add their recurring subscriptions with relevant details.
+3. Subscription costs are normalized into monthly and yearly estimates.
+4. The application analyzes subscriptions by category and identifies potential overlaps.
+5. Cove calculates estimated cost leaks and provides spending insights.
+6. Users can monitor renewals, trial expirations, price changes, and notifications through their dashboard.
 
-The application then converts subscription costs into a common monthly value so that subscriptions with different billing cycles can be compared easily.
+### Billing Cycle Normalization
 
-For example:
+Different billing cycles are converted into a common monthly value to make subscription expenses easier to compare.
 
-* Weekly subscriptions are converted into monthly estimates
-* Monthly subscriptions remain unchanged
-* Yearly subscriptions are converted into monthly values
+- Weekly subscriptions are converted into monthly estimates.
+- Monthly subscriptions retain their original monthly cost.
+- Yearly subscriptions are divided into 12 months.
 
-Subscriptions are then grouped according to their categories.
-
-If multiple subscriptions belong to the same category, the application identifies them as **possible overlaps** and calculates the amount that may be contributing to unnecessary spending.
-
-The dashboard provides users with an overview of:
-
-* Total monthly spending
-* Total yearly spending
-* Number of active subscriptions
-* Subscription categories
-* Possible subscription overlaps
-* Estimated cost leaks
+This allows users to understand their recurring expenses consistently.
 
 ## 🛠️ Technologies Used
 
-* **HTML** – Structure of the website
-* **CSS** – Styling and responsive design
-* **JavaScript** – Application logic and interactivity
-* **Local Storage** – Storing user and subscription data
-* **Git & GitHub** – Version control and team collaboration
-* **Vercel** – Website deployment
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend development |
+| HTML5 | Application structure |
+| CSS3 | Styling and responsive design |
+| JavaScript | Application logic |
+| Vite | Frontend development and build tool |
+| Node.js | Backend runtime |
+| Express.js | REST API development |
+| MongoDB Atlas | Cloud database |
+| Mongoose | Database modeling |
+| JWT | Authentication |
+| bcrypt | Password hashing |
+| Axios / Fetch API | Frontend-backend communication |
+| Recharts | Data visualization |
+| Git & GitHub | Version control and collaboration |
+| Vercel | Frontend deployment |
+| Render | Backend deployment |
+| Postman | API testing |
 
-## 📁 Project Structure
+## 🏗️ Project Architecture
+
+Cove follows a full-stack architecture with a React frontend communicating with a Node.js and Express backend through REST APIs.
 
 ```text
 SubscriptionCost_and_LeakDetector/
 │
-├── JS_Files/
-│   ├── admin.js
-│   ├── app.js
-│   ├── auth.js
-│   └── utils.js
+├── frontend/                  # Original CE1 frontend
+│   ├── JS_Files/
+│   ├── Pages/
+│   └── Styles/
 │
-├── Pages/
+├── frontend-react/            # React + Vite frontend
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── context/
+│   │   ├── services/
+│   │   └── utils/
 │   ├── index.html
-│   ├── login.html
-│   ├── dashboard.html
-│   ├── admin-login.html
-│   └── admin-dashboard.html
+│   └── package.json
 │
-├── Styles/
-│   ├── index.css
-│   ├── login.css
-│   ├── dashboard.css
-│   ├── admin-login.css
-│   └── admin-dashboard.css
+├── backend/                   # Node.js + Express backend
+│   ├── config/
+│   ├── controllers/
+│   ├── models/
+│   ├── routes/
+│   ├── middleware/
+│   ├── services/
+│   ├── scripts/
+│   ├── server.js
+│   └── package.json
 │
 └── README.md
 ```
 
-## 👥 User & Admin Modules
+## 🌐 Deployment
 
-### User Module
+Cove uses separate deployment platforms for its frontend and backend.
 
-Users can:
+| Component | Platform |
+|---|---|
+| React Frontend | Vercel |
+| Backend API | Render |
+| Database | MongoDB Atlas |
 
-* Create/login to their account
-* Add subscriptions
-* View existing subscriptions
-* Monitor monthly and yearly expenses
-* Identify overlapping services
-* View potential cost leaks
-* Manage their subscription information
+**Live Website:**  
+https://subscription-cost-and-leak-detector.vercel.app/
 
-### Admin Module
+**Backend API:**  
+https://cove-backend-fxb0.onrender.com/
 
-The admin can:
+The React frontend communicates with the deployed backend using the `VITE_API_BASE_URL` environment variable.
 
-* Login through the admin portal
-* View registered users
-* Monitor user subscription activity
-* View platform-wide subscription statistics
-* Access overall spending and subscription insights
+## 🧪 API Testing
+
+Backend REST API endpoints can be tested using Postman.
+
+The backend provides API functionality for:
+
+- Authentication
+- Subscription management
+- Budget management
+- Dashboard analytics
+- Subscription intelligence
+- Notifications
+- Admin operations
 
 ## 🎯 Project Objective
 
-The main objective of this project is to help users become more aware of recurring subscription expenses.
+The primary objective of Cove is to help users become more aware of their recurring subscription expenses.
 
-With multiple streaming platforms, productivity tools, cloud services, and other subscriptions, users may unknowingly pay for services that provide similar functionality.
+By combining subscription management, spending analytics, overlap detection, and intelligent notifications, Cove aims to make subscription tracking easier and help users identify opportunities to reduce unnecessary spending.
 
-This application helps identify such overlaps and gives users a clearer understanding of where their money is being spent.
+## 🔮 Future Scope
 
-## 🌐 Live Website
+Potential future enhancements include:
 
-🔗 **Subscription Overlap & Cost Leak Detector**
+- AI-powered personalized subscription recommendations
+- More advanced overlap detection algorithms
+- Enhanced spending predictions
+- Additional financial analytics
+- Improved notification and reminder systems
+- More detailed subscription usage insights
 
-https://subscription-cost-and-leak-detector.vercel.app/
+## 👥 Contributors
 
-## 🚀 Future Scope
+- **Isha Kashyap**
+- **Sonal**
+- **Namya**
 
-Possible future improvements include:
+## ⭐ Acknowledgement
 
-* Database integration
-* Secure authentication
-* Automatic renewal reminders
-* Email notifications
-* Advanced spending charts
-* AI-based subscription recommendations
-* Improved overlap detection
-* Personalized cost-saving suggestions
-* Integration with payment services
+Cove was developed as a collaborative academic project with the objective of applying full-stack development, database management, authentication, and data analytics concepts to a practical real-world problem.
 
-## 👩‍💻 Contributors
-
-* **Isha Kashyap**
-* **Sonal**
-* **Namya**
-
----
-
-⭐ If you find this project useful, feel free to explore the repository and check out the live website.
+If you find this project useful, feel free to explore the repository!
