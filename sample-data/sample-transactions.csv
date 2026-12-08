@@ -1,0 +1,6 @@
+date,merchant,amount,reference,description
+2026-11-01,NETFLIX.COM,649,SAMPLE-001,Monthly subscription
+2026-11-04,SPOTIFY,119,SAMPLE-002,Music subscription
+2026-11-04,SPOTIFY,119,SAMPLE-003,Possible duplicate example
+2026-11-15,UNKNOWNSTREAM,199,SAMPLE-004,Unknown recurring service
+2026-12-01,UNKNOWNSTREAM,199,SAMPLE-005,Second unknown recurring charge
