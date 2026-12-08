@@ -21,7 +21,7 @@ import PriceHikes from './pages/PriceHikes';
 import Trials from './pages/Trials';
 import Cancellations from './pages/Cancellations';
 import Budget from './pages/Budget';
-import Calendar from './pages/Calendar';
+import Calendar from "./pages/Calendar.jsx";
 import Reports from './pages/Reports';
 import Notifications from './pages/Notifications';
 import Settings from './pages/Settings';
