@@ -1,5 +1,24 @@
+
+# Environment variables and secrets
 .env
-backend/.env
-frontend-react/.env
-frontend-react/node_modules/
-frontend-react/dist/
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build files
+dist/
+**/dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# System files
+.DS_Store
+Thumbs.db
